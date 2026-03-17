@@ -1,0 +1,8 @@
+# Fuel
+- name: fuel
+  github-organization: fuel-infrastructure
+  github-repo: fuel-sequencer
+  dockerfile: cosmos
+  build-target: make install
+  binaries:
+    - /go/bin/fuelsequencerd

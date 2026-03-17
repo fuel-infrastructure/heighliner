@@ -1,7 +1,7 @@
 ARG BASE_VERSION
 FROM --platform=$BUILDPLATFORM golang:${BASE_VERSION} AS build-env
 
-RUN apk add --update --no-cache curl make git libc-dev bash gcc linux-headers eudev-dev
+RUN apk add --update --no-cache curl make git libc-dev bash gcc linux-headers eudev-dev openssh
 
 ARG TARGETARCH
 ARG BUILDARCH
@@ -36,7 +36,6 @@ RUN if [ ! -z "${CLONE_KEY}" ]; then\
   mkdir -p ~/.ssh;\
   echo "${CLONE_KEY}" | base64 -d > ~/.ssh/id_ed25519;\
   chmod 600 ~/.ssh/id_ed25519;\
-  apk add openssh;\
   git config --global --add url."ssh://git@github.com/".insteadOf "https://github.com/";\
   ssh-keyscan github.com >> ~/.ssh/known_hosts;\
   fi
